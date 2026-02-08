@@ -1,0 +1,30 @@
+PS E:\Работа\Netology\HomeWork\NODE-9> docker pull node:15.14
+15.14: Pulling from library/node
+4b57d41e8391: Pull complete
+989c5d2d2313: Pull complete
+bfde2ec33fbc: Pull complete
+6041b69671c6: Pull complete
+bd821d20ef8c: Pull complete
+55fab5cadd3c: Pull complete
+787f5e2f1047: Pull complete
+7b6173a10eb8: Pull complete
+dc05be471d51: Pull complete
+Digest: sha256:608bba799613b1ebf754034ae008849ba51e88b23271412427b76d60ae0d0627
+Status: Downloaded newer image for node:15.14
+docker.io/library/node:15.14
+PS E:\Работа\Netology\HomeWork\NODE-9> docker run -it --name mynode -e NAME=Денис -e SURNAME=Никитин node:15.14
+Welcome to Node.js v15.14.0.      
+Type ".help" for more information.
+> console.log(`Привет, ${process.env.NAME} ${process.env.SURNAME}!`)
+Привет, Денис Никитин!
+undefined
+> exit
+Uncaught ReferenceError: exit is not defined
+> .exit
+PS E:\Работа\Netology\HomeWork\NODE-9> docker stop mynode
+mynode
+PS E:\Работа\Netology\HomeWork\NODE-9> docker rm mynode
+mynode
+PS E:\Работа\Netology\HomeWork\NODE-9> docker rmi node:15.14
+Untagged: node:15.14
+Deleted: sha256:608bba799613b1ebf754034ae008849ba51e88b23271412427b76d60ae0d0627
